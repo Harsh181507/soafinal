@@ -1,0 +1,218 @@
+/* Responsive Media Queries for Mobile and Tablet Devices */
+
+@media (max-width: 991px) {
+  .main-header.header-sticky {
+    height: 75px !important;
+    padding: 0 15px !important;
+  }
+  .main-header .logo img {
+    height: 60px !important;
+    width: auto !important;
+  }
+  .mobile_menu {
+    margin-top: 0 !important;
+  }
+  .mobile_menu .slicknav_menu {
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  .mobile_menu .slicknav_btn {
+    background: #ff1313 !important;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin: 0;
+  }
+  .mobile_menu .slicknav_nav {
+    background: #121418 !important;
+    border: 1px solid rgba(255, 19, 19, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    position: absolute;
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    z-index: 9999;
+    padding: 10px 0;
+  }
+  .mobile_menu .slicknav_nav a {
+    color: #ffffff !important;
+    padding: 10px 20px !important;
+    font-size: 15px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .mobile_menu .slicknav_nav a:hover {
+    background: rgba(255, 19, 19, 0.2) !important;
+    color: #ff1313 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    width: 100% !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .main-header.header-sticky {
+    height: 65px !important;
+    padding: 0 12px !important;
+  }
+  .main-header .logo img {
+    height: 50px !important;
+  }
+  
+  .slider-area {
+    min-height: auto !important;
+  }
+  .slider-height2 {
+    min-height: 250px !important;
+    height: 35vh !important;
+  }
+  .hero-cap h2 {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+  }
+  .hero-cap p {
+    font-size: 14px !important;
+  }
+  
+  .single-services.mb-200,
+  .mb-200 {
+    margin-bottom: 35px !important;
+  }
+  
+  .section-padding30,
+  .section-padding3,
+  .our-info-area {
+    padding-top: 45px !important;
+    padding-bottom: 45px !important;
+  }
+  .pt-170 {
+    padding-top: 50px !important;
+  }
+  .pb-100 {
+    padding-bottom: 40px !important;
+  }
+  .mb-70 {
+    margin-bottom: 30px !important;
+  }
+  .mb-60 {
+    margin-bottom: 25px !important;
+  }
+  .mb-30 {
+    margin-bottom: 20px !important;
+  }
+
+  .our-info-area .info-icon {
+    width: 100px !important;
+    height: 100px !important;
+    margin: 0 auto 15px auto !important;
+  }
+  .our-info-area .single-info {
+    text-align: center !important;
+  }
+
+  .professional-services {
+    height: 35vh !important;
+    min-height: 220px !important;
+  }
+  .profession-caption {
+    padding: 25px 12px !important;
+  }
+  .profession-caption h2 {
+    font-size: 22px !important;
+  }
+  .profession-caption p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  .single-gallery {
+    height: 280px !important;
+    margin-bottom: 20px !important;
+  }
+  .gallery-img {
+    height: 100% !important;
+  }
+  .single-gallery .thumb-content h3 {
+    font-size: 16px !important;
+  }
+
+  .project-overlay {
+    padding: 15px !important;
+  }
+  .project-overlay h2 {
+    font-size: 16px !important;
+  }
+  .project-overlay p {
+    font-size: 12px !important;
+  }
+
+  .single-team {
+    margin-bottom: 25px !important;
+  }
+  .single-team .team-img img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .branch-card,
+  .job-card {
+    padding: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .properties__button {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    margin-bottom: 25px !important;
+  }
+  .properties__button .nav-link {
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+
+  .whatsapp-float {
+    bottom: 20px !important;
+    right: 15px !important;
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .whatsapp-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  #back-top {
+    bottom: 80px !important;
+    right: 15px !important;
+  }
+  #back-top a {
+    width: 42px !important;
+    height: 42px !important;
+    line-height: 42px !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-tittle h2 {
+    font-size: 22px !important;
+  }
+  .section-tittle span {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+  }
+  .btn {
+    padding: 12px 20px !important;
+    font-size: 13px !important;
+  }
+  .btn-animated-contact {
+    padding: 12px 22px !important;
+    font-size: 13.5px !important;
+    width: 90% !important;
+    text-align: center !important;
+  }
+}
+
