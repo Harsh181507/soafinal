@@ -676,3 +676,63 @@ button:focus-visible,
   }
   .whatsapp-tooltip { display: none !important; }
 }
+
+/* ---------- Phone menu: full-screen panel ---------- */
+@media (max-width: 991px) {
+  .mobile_menu .slicknav_menu .slicknav_btn { width: 46px; height: 42px; display: flex !important; align-items: center; justify-content: center; padding: 0 !important; transition: border-color .2s ease, background .2s ease; }
+  .mobile_menu .slicknav_menu .slicknav_btn.slicknav_open { border-color: var(--soa-red); background: var(--soa-red) !important; }
+  .mobile_menu .slicknav_menu .slicknav_nav {
+    position: fixed !important; left: 0 !important; right: 0 !important; top: var(--soa-header-h) !important; bottom: 0;
+    width: auto !important; margin: 0 !important; padding: 20px 20px calc(24px + env(safe-area-inset-bottom)) !important;
+    background: rgba(11, 11, 13, .98) !important; border: 0 !important; border-top: 1px solid var(--soa-line) !important; border-radius: 0 !important;
+    overflow-y: auto; z-index: 9998; display: none; flex-direction: column;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .mobile_menu .slicknav_menu .slicknav_nav[style*="block"] { display: flex !important; }
+  .mobile_menu .slicknav_menu .slicknav_nav > li { border-bottom: 1px solid rgba(255,255,255,.07); }
+  .mobile_menu .slicknav_menu .slicknav_nav > li > a {
+    display: flex !important; align-items: center; justify-content: space-between;
+    padding: 16px 4px !important; margin: 0 !important; color: #fff !important; background: transparent !important;
+    font-family: var(--soa-font-head) !important; font-weight: 600 !important; font-size: 22px !important; letter-spacing: -.01em !important;
+  }
+  .mobile_menu .slicknav_menu .slicknav_nav > li > a::after { content: "\2192"; font-family: var(--soa-font-body); font-size: 18px; color: rgba(255,255,255,.3); transition: transform .2s ease, color .2s ease; }
+  .mobile_menu .slicknav_menu .slicknav_nav > li > a:hover::after,
+  .mobile_menu .slicknav_menu .slicknav_nav > li > a.soa-current::after { color: var(--soa-red); transform: translateX(4px); }
+  .mobile_menu .slicknav_menu .slicknav_nav > li > a.soa-current { color: var(--soa-red) !important; }
+  .mobile_menu .slicknav_menu .slicknav_nav > li.soa-menu-actions { border: 0; margin-top: auto; padding-top: 28px; display: grid; gap: 12px; }
+  .mobile_menu .slicknav_menu .slicknav_nav .soa-menu-actions a {
+    display: block !important; text-align: center; padding: 15px 16px !important; border-radius: var(--soa-radius) !important;
+    font-family: var(--soa-font-body) !important; font-weight: 600 !important; font-size: 16px !important; margin: 0 !important;
+  }
+  .mobile_menu .slicknav_menu .slicknav_nav .soa-menu-actions a::after { content: none !important; }
+  .mobile_menu .slicknav_menu .slicknav_nav .soa-menu-actions__call { background: var(--soa-red) !important; color: #fff !important; }
+  .mobile_menu .slicknav_menu .slicknav_nav .soa-menu-actions__wa { border: 1px solid rgba(255,255,255,.2); color: #fff !important; background: transparent !important; }
+  html.soa-menu-open, html.soa-menu-open body { overflow: hidden; }
+  html.soa-menu-open .main-header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: var(--soa-black) !important; }
+  html.soa-menu-open .soa-callbar, html.soa-menu-open .whatsapp-float { display: none !important; }
+}
+
+/* ---------- Phone call bar ---------- */
+.soa-callbar { display: none; }
+@media (max-width: 767px) {
+  .soa-callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(11, 11, 13, .94); border-top: 1px solid var(--soa-line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .soa-callbar a {
+    display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: var(--soa-radius);
+    font-family: var(--soa-font-body); font-weight: 600; font-size: 15px; color: #fff !important; text-decoration: none;
+  }
+  .soa-callbar__call { border: 1px solid rgba(255,255,255,.22); }
+  .soa-callbar__call svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .soa-callbar__quote { background: var(--soa-red); }
+  body.soa-has-callbar { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  body.soa-has-callbar .whatsapp-float { bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* ---------- Reveal on scroll (classes are added by soa.js only) ---------- */
+.soa-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--soa-delay, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--soa-delay, 0ms); }
+.soa-reveal.is-in { opacity: 1; transform: none; }

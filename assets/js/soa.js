@@ -126,7 +126,7 @@
   function initCurrentNav() {
     var page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
     var target = SECTION[page] || page;
-    document.querySelectorAll("#navigation a[href]").forEach(function (a) {
+    document.querySelectorAll("#navigation a[href], .slicknav_nav a[href]").forEach(function (a) {
       var href = (a.getAttribute("href") || "").split(/[?#]/)[0].toLowerCase();
       if (href === page || href === target) {
         a.classList.add("soa-current");
@@ -135,7 +135,39 @@
     });
   }
 
+  /* ---------- Gentle reveal on scroll ---------- */
+  var REVEAL = [
+    ".soa-why__card", ".soa-hub-card", ".soa-feat-card", ".soa-project", ".soa-tile",
+    ".soa-svc-offer__item", ".soa-svc-step", ".soa-svc-gallery__item", ".soa-svc-other",
+    ".soa-svc-cta__box", ".soa-branch", ".soa-contact__item", ".soa-team__grid > *",
+    ".soa-pillars > *", ".soa-job", ".soa-intro .container > *", ".soa-brands .container",
+    ".soa-facts__list li", "main section h2"
+  ].join(",");
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var els = Array.prototype.slice.call(document.querySelectorAll(REVEAL)).filter(function (el) {
+      return !el.closest(".soa-reveal") && !el.closest(".slick-slider");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) {
+      /* Things already on screen at load stay put; only what's below animates in */
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--soa-delay", Math.min(sibs % 4, 3) * 80 + "ms");
+      el.classList.add("soa-reveal");
+      io.observe(el);
+    });
+  }
+
   function init() {
+    initReveal();
     initCurrentNav();
     initFilters();
     initLightbox();
