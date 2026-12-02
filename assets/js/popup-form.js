@@ -313,7 +313,6 @@
         overlay.className = 'soa-popup-overlay';
 
         overlay.innerHTML = `
-            <iframe name="soa_jotform_iframe" id="soa_jotform_iframe" style="display:none;" src="about:blank"></iframe>
             <div class="soa-popup-container" id="soa-popup-container">
                 <button type="button" class="soa-popup-close" id="soa-popup-close-btn" aria-label="Close">&times;</button>
                 <div id="soa-popup-form-body">

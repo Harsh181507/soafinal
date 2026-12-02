@@ -30,7 +30,7 @@
         <link rel="stylesheet" href="assets/css/responsive.css">
         <link rel="stylesheet" href="assets/css/modern.css?v=9">
         <link rel="stylesheet" href="assets/css/services.css?v=3">
-        <link rel="stylesheet" href="assets/css/pages.css?v=6">
+        <link rel="stylesheet" href="assets/css/pages.css?v=8">
 </head>
 
 <body>
@@ -129,11 +129,50 @@
                             <p><strong>Lohardaga studio</strong><br>Studio of Architecture &amp; Design, Near Check Post, P.W.D. Road, Lohardaga, Jharkhand 835302<br><a class="soa-svc-link" href="https://www.google.com/maps/search/?api=1&query=Studio+of+Architecture+%26+Design%2C+Near+Check+Post%2C+PWD+Road%2C+Lohardaga%2C+Jharkhand+835302" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p><p><strong>Ranchi studio</strong><br>301, Prarthna Heights, Opp. Rajya Nirvachan Aayog, Ratu Road, Ranchi, Jharkhand 834001<br><a class="soa-svc-link" href="https://www.google.com/maps/search/?api=1&query=Prarthna+Heights%2C+Opp+Rajya+Nirvachan+Aayog%2C+Ratu+Road%2C+Ranchi%2C+Jharkhand+834001" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
                         </div>
                     </div>
-                    <div class="soa-contact__form">
+                    <div class="soa-contact__form" id="quote">
                         <h2>Request a free quote</h2>
-                        <p>Share a few details and our team will call you back.</p>
-                        <iframe src="https://form.jotform.com/253585083338464" title="SOA Estate enquiry form" loading="lazy"></iframe>
-                        <a class="soa-contact__fallback" href="https://form.jotform.com/253585083338464" target="_blank" rel="noopener">Form not loading? Open it in a new tab</a>
+                        <p>Share a few details and our team will call you back, usually within one working day.</p>
+                        <form class="soa-quote" novalidate>
+                            <div class="soa-quote__row">
+                                <div class="soa-quote__field">
+                                    <label for="q-name">Full name <span aria-hidden="true">*</span></label>
+                                    <input id="q-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name">
+                                </div>
+                                <div class="soa-quote__field">
+                                    <label for="q-phone">Phone number <span aria-hidden="true">*</span></label>
+                                    <input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="10-digit mobile">
+                                </div>
+                            </div>
+                            <div class="soa-quote__row">
+                                <div class="soa-quote__field">
+                                    <label for="q-city">City or town <span aria-hidden="true">*</span></label>
+                                    <input id="q-city" name="city" type="text" autocomplete="address-level2" required maxlength="60" placeholder="e.g. Ranchi">
+                                </div>
+                                <div class="soa-quote__field">
+                                    <label for="q-service">Service</label>
+                                    <select id="q-service" name="service">
+                                        <option value="">Not sure yet</option>
+                                        <option>Architectural Design</option>
+                                        <option>Interior Design</option>
+                                        <option>Construction</option>
+                                        <option>Maintenance</option>
+                                        <option>Billing and Estimation</option>
+                                        <option>Material Procurement</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="soa-quote__field">
+                                <label for="q-message">About your project</label>
+                                <textarea id="q-message" name="message" rows="4" maxlength="1000" placeholder="Plot size, number of floors, budget or anything else that helps"></textarea>
+                            </div>
+                            <p class="soa-quote__error" role="alert" hidden></p>
+                            <button class="btn soa-quote__submit" type="submit">Request my free quote</button>
+                            <p class="soa-quote__note">We only use your details to reply to you.</p>
+                        </form>
+                        <div class="soa-quote__done" role="status" hidden tabindex="-1">
+                            <h3>Thank you, we have your request</h3>
+                            <p>Our team will call you soon. For anything urgent, call <a href="tel:+917349999119">+91 73499 99119</a>.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -142,39 +181,125 @@
     <footer>
         <!--? Footer Start-->
         <div class="footer-area footer-bg">
-           <div class="container">
+            <style>
+                /* Initial hidden state */
+                .footer-ease {
+                    opacity: 0;
+                    transform: translateY(25px);
+                    transition: opacity 0.8s ease-in, transform 0.8s ease-in;
+                }
+
+                /* Visible state */
+                .footer-ease.active {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            </style>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    const footerItems = document.querySelectorAll(
+                        ".footer-number h4, .footer-number p, .footer-cap"
+                    );
+
+                    const observer = new IntersectionObserver(
+                        (entries, obs) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    entry.target.classList.add("active");
+                                    obs.unobserve(entry.target); // run once
+                                }
+                            });
+                        },
+                        { threshold: 0.2 }
+                    );
+
+                    footerItems.forEach(item => {
+                        item.classList.add("footer-ease");
+                        observer.observe(item);
+                    });
+
+                });
+            </script>
+
+            <div class="container">
                 <div class="footer-top footer-padding">
                     <div class="row d-flex justify-content-between">
                         <div class="col-xl-3 col-lg-4 col-md-5 col-sm-8">
                             <div class="single-footer-caption mb-50">
                                 <!-- logo -->
                                 <div class="footer-logo">
-                                    <a href="index.html"><img loading="lazy" decoding="async" src="assets/img/logo/logo2_footer.png" alt="SOA Estate"></a>
+                                    <a href="index.html"><img loading="lazy" decoding="async" src="assets/img/logo/logo_screen.png" alt="SOA Estate"></a>
                                 </div>
                                 <div class="footer-tittle">
                                     <div class="footer-pera">
-                                        <p class="info1">Grabbing the concsumer’s attention isn’t enough you have to keep that attention for at least a.</p>
+                                        <p class="info1">Feel free to contact us on the provided email or phone number.
+                                        </p>
                                     </div>
                                 </div>
                                 <div class="footer-number">
-                                    <h4><span>+564 </span>7885 3222</h4>
-                                    <p>youremail@gmail.com</p>
+                                    <h4>
+                                        <span>+91 </span>
+                                        <a href="tel:+917349999119" style="color:inherit; text-decoration:none;">
+                                            7349999119
+                                        </a>
+                                        /
+                                        <a href="tel:+917759893200" style="color:inherit; text-decoration:none;">
+                                            7759893200
+                                        </a>
+                                    </h4>
+
+                                    <p>
+                                        <a href="mailto:soaestate.services@gmail.com"
+                                            style="color:inherit; text-decoration:none;">
+                                            soaestate.services@gmail.com
+                                        </a>
+                                    </p>
+
                                 </div>
                             </div>
                         </div>
                         <div class="col-xl-3 col-lg-2 col-md-5 col-sm-6">
                             <div class="single-footer-caption mb-50">
                                 <div class="footer-tittle">
-                                    <h4>Useful Links</h4>
+                                    <h4>Our Branches</h4>
                                 </div>
                                 <div class="footer-cap">
-                                    <span>New York</span>
-                                    <p>123 East 26th Street, Fifth Floor, New York, NY 10011</p>
+                                    <span>Lohardaga</span>
+
+                                    <p>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=Studio+of+Architecture+%26+Design,+Lohardaga+Near+Check+Post,+PWD+Road,+Lohardaga,+Jharkhand+835302"
+                                            target="_blank" style="color:inherit; text-decoration:none;">
+                                            Studio of Architecture & Design, Lohardaga Near chek post, P.W.D. Road,
+                                            Lohardaga, Jharkhand - 835302
+                                        </a>
+                                    </p>
+
+                                    <!-- Open in Google Maps box -->
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Studio+of+Architecture+%26+Design,+Lohardaga+Near+Check+Post,+PWD+Road,+Lohardaga,+Jharkhand+835302"
+                                        target="_blank" class="map-box">
+                                        Open in Google Maps
+                                    </a>
                                 </div>
+
                                 <div class="footer-cap">
-                                    <span>Japan</span>
-                                    <p>123 East 26th Street, Fifth Floor, New York, NY 10011</p>
+                                    <span>Ranchi</span>
+
+                                    <p>
+                                        <a href="https://www.google.com/maps/search/?api=1&query=Prarthna+Heights,+Opp+Rajya+Nirvachan+Aayog,+Ratu+Road,+Ranchi"
+                                            target="_blank" style="color:inherit; text-decoration:none;">
+                                            301, Prarthna Heights, Opp Rajya Nirvachan Aayog, Ratu Road, Ranchi
+                                        </a>
+                                    </p>
+
+                                    <!-- Open in Google Maps box -->
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Prarthna+Heights,+Opp+Rajya+Nirvachan+Aayog,+Ratu+Road,+Ranchi"
+                                        target="_blank" class="map-box">
+                                        Open in Google Maps
+                                    </a>
                                 </div>
+
                             </div>
                         </div>
                         <!-- Instagram -->
@@ -185,12 +310,18 @@
                                 </div>
                                 <div class="instagram-gellay">
                                     <ul class="insta-feed">
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram1.png" alt=""></a></li>
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram2.png" alt=""></a></li>
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram3.png" alt=""></a></li>
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram4.png" alt=""></a></li>
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram5.png" alt=""></a></li>
-                                        <li><a href="#"><img loading="lazy" decoding="async" src="assets/img/gallery/instagram6.png" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/insta/soa21.jpg" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/insta/soa22.jpg" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/insta/soa23.jpg" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/gallery/soa14.jpg" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/insta/soa19.jpg" alt=""></a></li>
+                                        <li><a href="https://www.instagram.com/soa_estate?igsh=ZzIwcDB3N2Vid3lq" target="_blank"><img loading="lazy" decoding="async"
+                                                    src="assets/img/insta/soa24.jpg" alt=""></a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -201,9 +332,11 @@
                     <div class="row d-flex justify-content-between align-items-center">
                         <div class="col-xl-9 col-lg-8">
                             <div class="footer-copy-right">
-                                <p>
-  Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved
-  </p>
+                                <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                                    Copyright SOAESTATE&copy;
+                                    <script>document.write(new Date().getFullYear());</script> All rights reserved
+                                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                                </p>
                             </div>
                         </div>
                         <div class="col-xl-3 col-lg-4">
@@ -217,7 +350,7 @@
                         </div>
                     </div>
                 </div>
-           </div>
+            </div>
         </div>
         <!-- Footer End-->
     </footer>
@@ -233,9 +366,9 @@
         
 		<!-- Jquery Plugins, main Jquery -->	
         <script src="./assets/js/main.js?v=5"></script>
-    <script src="./assets/js/soa.js?v=5"></script>
+    <script src="./assets/js/soa.js?v=6"></script>
 
-    <script src="assets/js/popup-form.js?v=2"></script>
+    <script src="assets/js/popup-form.js?v=3"></script>
 </body>
     
 </html>

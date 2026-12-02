@@ -860,3 +860,37 @@ body {
   .soa-brands__track[aria-hidden]{display:none}
   .soa-brands__marquee{-webkit-mask-image:none;mask-image:none;justify-content:center;padding:0 16px}
 }
+
+/* ---------- Quote form ---------- */
+.soa-contact__form { scroll-margin-top: calc(var(--soa-header-h) + 16px); }
+.soa-quote { display: grid; gap: 18px; }
+.soa-quote__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.soa-quote__field { display: grid; gap: 8px; min-width: 0; }
+.soa-quote__field label { font-family: var(--soa-font-body); font-size: 13px; font-weight: 600; letter-spacing: .02em; color: rgba(255,255,255,.78); margin: 0; }
+.soa-quote__field label span { color: var(--soa-red); }
+.soa-quote input, .soa-quote select, .soa-quote textarea {
+  width: 100%; min-width: 0; background: var(--soa-black); color: #fff; border: 1px solid #2c2c33; border-radius: var(--soa-radius);
+  padding: 13px 14px; font: 400 16px/1.4 var(--soa-font-body); transition: border-color .2s ease, box-shadow .2s ease; -webkit-appearance: none; appearance: none;
+}
+.soa-quote textarea { resize: vertical; min-height: 112px; }
+.soa-quote select {
+  padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;
+}
+.soa-quote select option { background: var(--soa-ink); color: #fff; }
+.soa-quote input::placeholder, .soa-quote textarea::placeholder { color: rgba(255,255,255,.32); }
+.soa-quote input:focus, .soa-quote select:focus, .soa-quote textarea:focus { outline: none; border-color: var(--soa-red); box-shadow: 0 0 0 3px rgba(225,29,42,.22); }
+.soa-quote [aria-invalid="true"] { border-color: var(--soa-red); }
+.soa-quote__error { margin: 0; padding: 12px 14px; border-radius: var(--soa-radius); background: rgba(225,29,42,.12); border: 1px solid rgba(225,29,42,.45); color: #ffd0d3; font-size: 14px; }
+.soa-quote__error a { color: #fff; text-decoration: underline; font-weight: 600; }
+.soa-quote__submit { width: 100%; justify-content: center; padding: 18px 24px !important; }
+.soa-quote__submit[disabled] { opacity: .7; cursor: progress; }
+.soa-quote__note { margin: -4px 0 0; font-size: 13px; color: rgba(255,255,255,.45); text-align: center; }
+.soa-quote__done { padding: 28px 0 8px; outline: none; }
+.soa-quote__done h3 { font-family: var(--soa-font-head); font-weight: 700; font-size: 22px; color: #fff; margin: 0 0 8px; }
+.soa-quote__done h3::before { content: ""; display: block; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%;
+  background: var(--soa-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.soa-quote__done p { color: var(--soa-on-dark-muted); margin: 0; }
+.soa-quote__done a { color: #fff; font-weight: 600; }
+@media (max-width: 575px) { .soa-quote__row { grid-template-columns: 1fr; } .soa-contact__form { padding: 28px 20px 22px; } }

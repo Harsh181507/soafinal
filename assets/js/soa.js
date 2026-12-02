@@ -166,7 +166,79 @@
     });
   }
 
+  /* ---------- Quote form (contact page) ----------
+     Sends leads to the same place as the popup. To send them to Excel / Google Sheets
+     later, change QUOTE_ENDPOINT to that web-app URL. */
+  var QUOTE_ENDPOINT = "https://soa-backend-w432.onrender.com/leaders";
+  var WHATSAPP = "917349999119";
+
+  function initQuoteForm() {
+    var form = document.querySelector(".soa-quote");
+    if (!form) return;
+    var errorEl = form.querySelector(".soa-quote__error");
+    var button = form.querySelector(".soa-quote__submit");
+    var done = form.parentElement.querySelector(".soa-quote__done");
+
+    function value(name) { return (form.elements[name].value || "").trim(); }
+    function cleanPhone(p) { return p.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, ""); }
+    function showError(msg, field) {
+      errorEl.innerHTML = msg;
+      errorEl.hidden = false;
+      form.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+    }
+    function whatsappLink(d) {
+      var text = "Hello SOA, I would like a free quote.\nName: " + d.name + "\nPhone: " + d.contact +
+        "\nCity: " + d.city + (d.service ? "\nService: " + d.service : "") + (d.message ? "\nProject: " + d.message : "");
+      return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+    }
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var data = {
+        name: value("name"),
+        contact: cleanPhone(value("phone")),
+        city: value("city"),
+        service: value("service"),
+        message: value("message"),
+        source: "contact-page"
+      };
+      if (!data.name) return showError("Please enter your name.", form.elements.name);
+      if (!/^[6-9]\d{9}$/.test(data.contact)) return showError("Please enter a valid 10-digit mobile number.", form.elements.phone);
+      if (!data.city) return showError("Please enter your city or town.", form.elements.city);
+      errorEl.hidden = true;
+
+      button.disabled = true;
+      button.textContent = "Sending…";
+      var ctrl = "AbortController" in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+
+      fetch(QUOTE_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (res) { return res.json().catch(function () { return { success: res.ok }; }); })
+        .then(function (result) {
+          if (!result || result.success === false) throw new Error("not saved");
+          try { localStorage.setItem("soa_popup_submitted", "1"); } catch (e) {}
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
+        })
+        .catch(function () {
+          showError('We couldn\'t send that just now. <a href="' + whatsappLink(data) +
+            '" target="_blank" rel="noopener">Send it on WhatsApp instead</a> or call +91 73499 99119.');
+          button.disabled = false;
+          button.textContent = "Try again";
+        })
+        .then(function () { clearTimeout(timer); });
+    });
+  }
+
   function init() {
+    initQuoteForm();
     initReveal();
     initCurrentNav();
     initFilters();
