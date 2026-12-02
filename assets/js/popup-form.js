@@ -2,12 +2,31 @@
     // Do not run on jobinner.html and BRANCH.html (or branch.html)
     const currentPath = (window.location.pathname || '').toLowerCase();
     const currentPage = currentPath.split('/').pop();
-    if (currentPage === 'jobinner.html' || currentPage === 'branch.html' || currentPath.includes('jobinner') || currentPath.includes('branch')) {
+    if (currentPage === 'jobinner.html' || currentPage === 'branch.html' || currentPage === 'contact.html' ||
+        currentPath.includes('jobinner') || currentPath.includes('branch') || currentPath.includes('contact')) {
         return;
     }
 
-    // Check if user has already submitted the form
-    
+    // Show the popup at most once a week per visitor, and never again after they submit it.
+    const SEEN_KEY = 'soa_popup_seen_at';
+    const DONE_KEY = 'soa_popup_submitted';
+    const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+    function store(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* storage blocked: fine */ }
+    }
+
+    function read(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    if (read(DONE_KEY) === '1') {
+        return;
+    }
+    const seenAt = Number(read(SEEN_KEY) || 0);
+    if (seenAt && Date.now() - seenAt < WEEK_MS) {
+        return;
+    }
 
     let hasTriggered = false;
 
@@ -394,6 +413,7 @@
 
     if (overlay) {
         overlay.classList.add("soa-popup-active");
+        store(SEEN_KEY, String(Date.now()));
     }
 }
 
@@ -459,7 +479,7 @@
         }
 
         // Prevent popup from showing again
-     
+        store(DONE_KEY, '1');
 
         // Hide form
         document.getElementById("soa-popup-form-body").style.display = "none";

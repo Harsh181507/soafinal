@@ -26,7 +26,6 @@
 -------------------------------------------------
 */
 /*-------------   Color Variable  --------------*/
-@import url("https://fonts.googleapis.com/css?family=Barlow+Condensed:200,300,400,500,600,700,800|Barlow:300,400,500,600,700&display=swap");
 
 /* line 34, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
 .white-bg {
@@ -62,7 +61,7 @@
 
 /* line 87, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
 .theme-bg {
-  background: #ff1313;
+  background: #e11d2a;
 }
 
 /* line 90, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
@@ -88,7 +87,7 @@
 
 /* line 105, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
 .theme-color {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /*------------------- Responsive --------------------------*/
@@ -99,26 +98,26 @@
 /* line 57, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_variables.scss */
 .boxed-btn {
   background: #fff;
-  color: #ff1313 !important;
+  color: #e11d2a !important;
   display: inline-block;
   padding: 18px 44px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   font-size: 14px;
   font-weight: 400;
   border: 0;
-  border: 1px solid #ff1313;
+  border: 1px solid #e11d2a;
   letter-spacing: 3px;
   text-align: center;
-  color: #ff1313;
+  color: #e11d2a;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 /* line 74, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_variables.scss */
 .boxed-btn:hover {
-  background: #ff1313;
+  background: #e11d2a;
   color: #fff !important;
-  border: 1px solid #ff1313;
+  border: 1px solid #e11d2a;
 }
 
 /* line 79, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_variables.scss */
@@ -201,7 +200,7 @@
 /* 1. Theme default css */
 /* line 4, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_common.scss */
 body {
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   font-weight: normal;
   font-style: normal;
 }
@@ -213,7 +212,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   color: #fff;
   margin-top: 0px;
   font-style: normal;
@@ -223,7 +222,7 @@ h6 {
 
 /* line 23, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_common.scss */
 p {
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   color: #10285d;
   font-size: 16px;
   line-height: 30px;
@@ -513,10 +512,10 @@ hr {
 
 /* line 245, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_common.scss */
 .btn {
-  background: #ff1313;
+  background: #e11d2a;
   padding: 27px 44px;
   text-transform: uppercase;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   color: #fff;
   cursor: pointer;
   display: inline-block;
@@ -619,12 +618,12 @@ a:hover {
 /* line 322, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_common.scss */
 .submit-btn {
   width: 100%;
-  background: #ff1313;
+  background: #e11d2a;
   padding: 19px 44px;
   color: #fff;
   cursor: pointer;
   text-transform: uppercase;
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   font-size: 14px;
   border-radius: 5px;
   border: 0;
@@ -711,7 +710,7 @@ hero-btn {
   top: 0;
   width: 101%;
   height: 101%;
-  background: #ff1313;
+  background: #e11d2a;
   z-index: -1;
   transition: transform 0.5s;
   transition-timing-function: ease;
@@ -737,7 +736,7 @@ hero-btn {
 /* line 423, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_common.scss */
 #scrollUp,
 #back-top {
-  background: #ff1313;
+  background: #e11d2a;
   height: 50px;
   width: 50px;
   right: 31px;
@@ -2518,7 +2517,7 @@ hero-btn {
   position: relative;
   border-style: solid;
   border-width: 1px;
-  border-top-color: #ff1313;
+  border-top-color: #e11d2a;
   border-bottom-color: transparent;
   border-left-color: transparent;
   border-right-color: transparent;
@@ -3201,7 +3200,7 @@ hero-btn {
 
 /* line 87, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
 .theme-bg {
-  background: #ff1313;
+  background: #e11d2a;
 }
 
 /* line 90, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
@@ -3227,7 +3226,7 @@ hero-btn {
 
 /* line 105, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_color.scss */
 .theme-color {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 6, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
@@ -3334,7 +3333,7 @@ hero-btn {
   padding: 39px 19px;
   display: block;
   font-size: 16px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   -webkit-transition: all 0.3s ease-out 0s;
   -moz-transition: all 0.3s ease-out 0s;
   -ms-transition: all 0.3s ease-out 0s;
@@ -3353,7 +3352,7 @@ hero-btn {
 
 /* line 71, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
 .header-area .menu-wrapper .main-menu ul li:hover>a {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 75, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
@@ -3396,7 +3395,7 @@ hero-btn {
 
 /* line 100, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
 .header-area .menu-wrapper .main-menu ul ul.submenu>li>a:hover {
-  color: #ff1313;
+  color: #e11d2a;
   background: none;
   padding-left: 13px !important;
 }
@@ -3478,7 +3477,7 @@ hero-btn {
 /* line 170, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
 .mobile_menu .slicknav_menu .slicknav_nav a:hover {
   background: transparent;
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 174, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_headerMenu.scss */
@@ -3709,7 +3708,7 @@ hero-btn {
 
 /* line 105, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_h1-hero.scss */
 .slider-area .hero__caption h1 span {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 113, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_h1-hero.scss */
@@ -3850,7 +3849,7 @@ hero-btn {
 
 /* line 211, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_h1-hero.scss */
 .video-icon a {
-  background: #ff1313;
+  background: #e11d2a;
   color: #fff;
   width: 80px;
   height: 80px;
@@ -3897,7 +3896,7 @@ hero-btn {
   bottom: -2px;
   right: -2px;
   border-radius: inherit;
-  border: 1px solid #ff1313;
+  border: 1px solid #e11d2a;
   -webkit-animation: btnIconRipple 2s cubic-bezier(0.23, 1, 0.32, 1) both infinite;
   animation: btnIconRipple 2s cubic-bezier(0.23, 1, 0.32, 1) both infinite;
 }
@@ -3929,7 +3928,7 @@ hero-btn {
 /* line 266, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_h1-hero.scss */
 .video-icon a.btn-icon:hover {
   background: #fff;
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 1, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_our-info.scss */
@@ -3964,7 +3963,7 @@ hero-btn {
   position: relative;
   z-index: 2;
   margin-bottom: 15px;
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
 }
 
 /* line 29, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_our-info.scss */
@@ -4098,7 +4097,7 @@ hero-btn {
 .services-area .single-services .services-caption h3 {
   margin-bottom: 15px;
   line-height: 13px;
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   position: relative;
   -webkit-transition: all 0.4s ease-out 0s;
   -moz-transition: all 0.4s ease-out 0s;
@@ -4117,7 +4116,7 @@ hero-btn {
 
 /* line 28, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_services_section.scss */
 .services-area .single-services .services-caption h3 a:hover {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 32, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_services_section.scss */
@@ -4130,7 +4129,7 @@ hero-btn {
   left: -46px;
   top: 50%;
   transform: translateY(-50%);
-  background: #ff1313;
+  background: #e11d2a;
   -webkit-transition: all 0.4s ease-out 0s;
   -moz-transition: all 0.4s ease-out 0s;
   -ms-transition: all 0.4s ease-out 0s;
@@ -4176,7 +4175,7 @@ hero-btn {
 
 /* line 68, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_services_section.scss */
 .services-area .single-services:hover .services-caption {
-  background: #ff1313;
+  background: #e11d2a;
   transform: translateY(-40px);
   -webkit-transition: all 0.4s ease-out 0s;
   -moz-transition: all 0.4s ease-out 0s;
@@ -4453,7 +4452,7 @@ hero-btn {
   color: #959595;
   font-size: 16px;
   font-weight: 300;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   display: block;
   position: relative;
   margin-left: 50px;
@@ -4469,7 +4468,7 @@ hero-btn {
   left: -47px;
   top: 50%;
   transform: translateY(-50%);
-  background: #ff1313;
+  background: #e11d2a;
 }
 
 /* line 33, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_team.scss */
@@ -4572,7 +4571,7 @@ hero-btn {
   font-size: 18px;
   line-height: 1;
   display: block;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
 }
 
 /* line 60, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_testimonial.scss */
@@ -4639,7 +4638,7 @@ hero-btn {
   color: #fff;
   opacity: 0;
   visibility: hidden;
-  background: #ff1313;
+  background: #e11d2a;
 }
 
 @media only screen and (min-width: 576px) and (max-width: 767px) {
@@ -4731,7 +4730,7 @@ hero-btn {
 
 /* line 10, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-top .single-footer-caption .footer-number h4 {
-  color: #ff1313;
+  color: #e11d2a;
   font-size: 30px;
   font-weight: 500;
   text-transform: capitalize;
@@ -4789,7 +4788,7 @@ hero-btn {
 /* line 43, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-top .single-footer-caption .footer-tittle h4 {
   color: #fff;
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   font-size: 18px;
   margin-bottom: 38px;
   font-weight: 500;
@@ -4811,7 +4810,7 @@ hero-btn {
 
 /* line 59, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-top .single-footer-caption .footer-tittle ul li a:hover {
-  color: #ff1313;
+  color: #e11d2a;
   padding-left: 5px;
 }
 
@@ -4822,7 +4821,7 @@ hero-btn {
 
 /* line 69, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-top .single-footer-caption .footer-cap span {
-  color: #ff1313;
+  color: #e11d2a;
   font-size: 16px;
   font-weight: 300;
   margin-bottom: 10px;
@@ -4852,12 +4851,12 @@ hero-btn {
 
 /* line 95, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-bottom .footer-copy-right p i {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 98, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
 .footer-area .footer-bottom .footer-copy-right p a {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 110, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_footer.scss */
@@ -4962,7 +4961,7 @@ hero-btn {
   content: "";
   width: 75px;
   height: 3px;
-  background: #ff1313;
+  background: #e11d2a;
   left: 0;
   top: 52%;
   transform: translateY(-50%);
@@ -5013,7 +5012,7 @@ hero-btn {
 .home-blog-area .home-blog-single .blog-img-cap ul li {
   display: inline-block;
   font-size: 14px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   font-weight: 300;
   color: #787878;
 }
@@ -5093,7 +5092,7 @@ hero-btn {
 
 /* line 63, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .home-blog-area .home-blog-single .blog-img-cap .blog-cap h3 a:hover {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 @media only screen and (min-width: 768px) and (max-width: 991px) {
@@ -5125,7 +5124,7 @@ hero-btn {
   color: #3a3a3a;
   text-transform: capitalize;
   font-size: 14px;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   color: #3a3a3a;
   position: relative;
   padding-left: 50px;
@@ -5169,7 +5168,7 @@ hero-btn {
 
 /* line 125, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .blog_area a {
-  color: "Barlow Condensed", sans-serif !important;
+  color: var(--soa-font-head) !important;
   text-decoration: none;
   transition: .4s;
 }
@@ -5177,7 +5176,7 @@ hero-btn {
 /* line 129, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .blog_area a:hover,
 .blog_area a :hover {
-  background: -webkit-linear-gradient(131deg, #ff1313 0%, #ff1313 99%);
+  background: -webkit-linear-gradient(131deg, #e11d2a 0%, #e11d2a 99%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-decoration: none;
@@ -5715,7 +5714,7 @@ hero-btn {
 
 /* line 659, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .blog_details a:hover {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 664, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
@@ -5784,7 +5783,7 @@ hero-btn {
   left: 10px;
   display: block;
   color: #fff;
-  background-color: #ff1313;
+  background-color: #e11d2a;
   padding: 8px 15px;
   border-radius: 5px;
 }
@@ -5882,7 +5881,7 @@ hero-btn {
 
 /* line 809, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .blog_right_sidebar .search_widget .input-group button {
-  background: #ff1313;
+  background: #e11d2a;
   border-left: 0;
   border: 1px solid #f0e9ff;
   padding: 4px 15px;
@@ -6020,7 +6019,7 @@ hero-btn {
 
 /* line 960, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .blog_right_sidebar .tag_cloud_widget ul li a:hover {
-  background: #ff1313;
+  background: #e11d2a;
   color: #fff !important;
   -webkit-text-fill-color: #fff;
   text-decoration: none;
@@ -6272,7 +6271,7 @@ hero-btn {
 
 /* line 1326, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
 .single-post-area .blog-author a:hover {
-  color: #ff1313;
+  color: #e11d2a;
 }
 
 /* line 1331, ../../../sponDon TI/Running Project/263.InteriorDesign_HTML/HTML/assets/scss/_blog_page.scss */
@@ -6827,7 +6826,7 @@ hero-btn {
   color: #fff;
   font-weight: 900;
   margin-bottom: 0;
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: var(--soa-font-head);
   text-transform: capitalize;
 }
 
@@ -6899,7 +6898,7 @@ hero-btn {
   cursor: pointer;
   display: block;
   float: left;
-  font-family: "Barlow", sans-serif;
+  font-family: var(--soa-font-body);
   font-weight: normal;
   width: 100% !important;
   /* height: 42px; */
@@ -8479,7 +8478,7 @@ del {
   border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
-  font-family: 'Outfit', 'Inter', sans-serif;
+  font-family: var(--soa-font-body);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -8759,7 +8758,7 @@ del {
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   z-index: 20;
   scrollbar-width: thin;
-  scrollbar-color: #ff1313 rgba(0, 0, 0, 0.2);
+  scrollbar-color: #e11d2a rgba(0, 0, 0, 0.2);
 }
 
 .project-overlay::-webkit-scrollbar {
@@ -8767,7 +8766,7 @@ del {
 }
 
 .project-overlay::-webkit-scrollbar-thumb {
-  background-color: #ff1313;
+  background-color: #e11d2a;
   border-radius: 4px;
 }
 
@@ -8781,7 +8780,7 @@ del {
   color: #ffffff;
   margin-bottom: 8px;
   text-transform: uppercase;
-  border-bottom: 2px solid #ff1313;
+  border-bottom: 2px solid #e11d2a;
   padding-bottom: 6px;
   letter-spacing: 0.5px;
 }
@@ -8796,7 +8795,7 @@ del {
 .project-overlay h4 {
   font-size: 14px;
   font-weight: 600;
-  color: #ff1313;
+  color: #e11d2a;
   margin-top: 12px;
   margin-bottom: 6px;
   text-transform: uppercase;
@@ -8819,7 +8818,7 @@ del {
 
 .project-overlay ul li::before {
   content: "•";
-  color: #ff1313;
+  color: #e11d2a;
   font-weight: bold;
   display: inline-block;
   width: 1em;
@@ -8885,7 +8884,7 @@ body {
   }
 
   .mobile_menu .slicknav_btn {
-    background: #ff1313 !important;
+    background: #e11d2a !important;
     border-radius: 5px;
     padding: 8px 12px;
     margin: 0;
@@ -8893,7 +8892,7 @@ body {
 
   .mobile_menu .slicknav_nav {
     background: #121418 !important;
-    border: 1px solid rgba(255, 19, 19, 0.3);
+    border: 1px solid rgba(225, 29, 42, 0.3);
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
     position: absolute;
@@ -8913,8 +8912,8 @@ body {
   }
 
   .mobile_menu .slicknav_nav a:hover {
-    background: rgba(255, 19, 19, 0.2) !important;
-    color: #ff1313 !important;
+    background: rgba(225, 29, 42, 0.2) !important;
+    color: #e11d2a !important;
   }
 }
 
